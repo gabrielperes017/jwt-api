@@ -10,6 +10,19 @@ const safeUser = (user) => {
 };
 
 const userService = {
+    ensureInitialAdmin: async () => {
+        const existingAdmin = await User.findOne({ where: { email: 'admin@biblioteca.com' } });
+        if (existingAdmin) return false;
+
+        await userService.create({
+            name: 'Admin',
+            username: 'admin',
+            email: 'admin@biblioteca.com',
+            password: '123456',
+            isAdmin: true
+        });
+        return true;
+    },
     create: async (userData) => {
         try {
             userData.password = await bcrypt.hash(userData.password, 10);

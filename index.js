@@ -24,16 +24,8 @@ app.use('/v1/readers', require('./reader/reader.router'));
 app.use('/v1/loans', require('./loan/loan.router'));
 app.use('/v1/reports', require('./report/report.router'));
 db.sync().then(async () => {
-    // seed: cria o primeiro admin se ele ainda não existir
-    const admin = await userService.findByEmail('admin@biblioteca.com');
-    if (!admin) {
-        await userService.create({
-            name: 'Admin',
-            username: 'admin',
-            email: 'admin@biblioteca.com',
-            password: '123456',
-            isAdmin: true
-        });
+    const adminCreated = await userService.ensureInitialAdmin();
+    if (adminCreated) {
         console.log('Admin criado: admin@biblioteca.com / 123456');
     }
 

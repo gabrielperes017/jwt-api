@@ -33,6 +33,16 @@ Na primeira inicialização, é criado um administrador:
 
 Troque a senha em ambientes reais.
 
+## Dados de demonstração
+
+Para criar as categorias, autores, livros, leitores e empréstimos de demonstração no banco local, execute:
+
+```bash
+npm run seed:demo
+```
+
+O comando pode ser executado novamente sem duplicar os registros. Os dois empréstimos de demonstração ficam vencidos para testar a listagem de atrasos. O banco SQLite continua local e não deve ser enviado ao GitHub.
+
 ## Autenticação
 
 Faça login em `POST /v1/auth/login`. A resposta contém `accessToken` e `refreshToken`.
